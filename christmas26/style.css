@@ -1,0 +1,110 @@
+:root { color-scheme: dark; --snow: #fdf6f0; }
+* { box-sizing: border-box; }
+html { background: #101d3a; }
+body {
+  margin: 0; color: var(--snow); overflow-x: clip;
+  font: 400 18px/1.5 "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+}
+#scene { position: fixed; inset: 0 auto auto 0; width: 100%; height: 100vh; height: 100lvh; display: block; }
+#track { width: 1px; }
+
+#intro { position: absolute; inset: 0 0 auto; padding: 9vh 16px 0; text-align: center; pointer-events: none; }
+h1, #to { font-weight: 400; }
+h1 { margin: 0; font: 400 clamp(120px, 21vw, 250px)/1.1 "Fleur De Leah", "Snell Roundhand", cursive; }
+#to { font-family: "Berkshire Swash", Georgia, serif; }
+
+/* The greeting itself is drawn in snowflakes on the canvas; the h2 is for screen readers. */
+#card {
+  position: fixed; left: 0; right: 0; top: 32vh; top: 32svh; bottom: 0; padding: 0 24px 16px; overflow-y: auto; scrollbar-width: none; text-align: center;
+  visibility: hidden; pointer-events: none;
+}
+#card.on { visibility: visible; pointer-events: auto; }
+#greeting { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#card p, #things { opacity: 0; transform: translateY(18px) scale(.94); }
+#card.on p, #card.on #things {
+  opacity: 1; transform: none;
+  transition: opacity .7s, transform .8s cubic-bezier(.2, 1.7, .4, 1);
+}
+#card.on #note { transition-delay: .35s; }
+#card.on #from { transition-delay: .6s; }
+#card.on #things { transition-delay: 1.4s; }
+#card p { margin: 0; }
+#card p:empty { display: none; }
+#to { font-size: clamp(34px, 5vw, 56px); line-height: 1.15; }
+#card #note { max-width: 35em; margin: 8px auto 0; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.4; text-wrap: pretty; text-shadow: 0 0 5px #8d1330, 0 0 5px #8d1330; }
+#card #from { font: 400 25px/1.3 "Berkshire Swash", Georgia, serif; margin-top: 8px; }
+button { font: inherit; color: var(--snow); cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--snow); outline-offset: 3px; }
+
+#things { margin-top: clamp(12px, 2.6vh, 30px); }
+h3 { margin: 0 0 12px; font: 400 clamp(25px, 3vw, 32px)/1.2 "Berkshire Swash", Georgia, serif; }
+#things div { display: flex; justify-content: center; gap: 14px; }
+#things button, #things a {
+  flex: 0 1 190px; display: grid; justify-items: center; align-content: start; gap: 6px; padding: 8px;
+  background: none; border: 0; border-radius: 14px; font-size: 18px; line-height: 1.2;
+}
+#things button > :first-child, #things a > :first-child { height: clamp(76px, 11vh, 110px); transition: transform .35s cubic-bezier(.2, 1.7, .4, 1); }
+#things button:hover > :first-child, #things a:hover > :first-child { transform: translateY(-5px) rotate(-3deg); }
+#bloom { aspect-ratio: 1; }
+#things a { color: var(--snow); text-decoration: none; }
+#things a:focus-visible { outline: 3px solid var(--snow); outline-offset: 3px; }
+#nest svg { aspect-ratio: 68 / 40; width: auto; max-width: 100%; }
+.book {
+  position: relative; aspect-ratio: .82; border-radius: 3px 9px 9px 3px; background: #14503f;
+  box-shadow: inset 11px 0 0 #0c3a2e, 5px 4px 0 -1px #f3e8dc, 7px 6px 0 -1px #0c3a2e;
+}
+.book::before { content: ""; position: absolute; inset: 0 26% 0 auto; width: 9%; background: #d8a63c; }
+.book i { position: absolute; inset: 20% 12% 36% 24%; background: #fdf6f0; border: 4px solid #fdf6f0; box-shadow: inset 0 0 0 40px #b01c3c; transform: rotate(-4deg); }
+
+/* ---------- the album ---------- */
+#album {
+  width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  color: var(--snow); background: #0c3a2e; touch-action: pan-x; overflow: hidden;
+}
+#album[open] { animation: open .5s cubic-bezier(.2, .9, .3, 1); }
+@keyframes open { from { opacity: 0; transform: scale(.92); } }
+#leaves {
+  position: absolute; inset: 64px 16px 84px; margin: 0 auto; padding: 0; max-width: 1180px; list-style: none; display: flex;
+  overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain;
+  border-radius: 10px; box-shadow: 0 0 0 7px #7d102a;
+}
+#leaves::-webkit-scrollbar { display: none; }
+.leaf {
+  flex: 0 0 100%; min-width: 0; height: 100%; scroll-snap-align: start; scroll-snap-stop: always;
+  display: grid; place-items: center; padding: 20px; overflow: hidden; background: #f3e8dc; color: #3b1520;
+}
+.leaf.title { background: #b01c3c; color: var(--snow); }
+.leaf h2 { margin: 0; text-align: center; font: 400 clamp(76px, 10vw, 128px)/.95 "Fleur De Leah", "Snell Roundhand", cursive; }
+figure { margin: 0; max-width: 100%; max-height: 100%; padding: 12px 12px 16px; background: #fff; box-shadow: 0 2px 3px #3b152030, 0 10px 24px #3b152038; transform: rotate(var(--tilt)); }
+figure img, figure canvas { display: block; max-width: min(100%, 460px); max-height: calc(100vh - 290px); max-height: calc(100dvh - 290px); }
+figcaption { padding-top: 10px; max-width: 420px; text-align: center; font: 400 22px/1.2 "Berkshire Swash", Georgia, serif; }
+/* three photos and a drawing */
+.four { container-type: size; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; }
+.four figure { padding: 7px 7px 9px; }
+.four figure img, .four figure canvas { max-width: calc(50cqw - 38px); max-height: calc(50cqh - 74px); }
+.four figure img { cursor: zoom-in; }
+.four img:focus-visible { outline: 3px solid #b01c3c; outline-offset: 3px; }
+.four figcaption { padding-top: 6px; max-width: calc(50cqw - 38px); font-size: 16px; }
+#album #zoom {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 16px;
+  border-radius: 0; background: #071f19f2; color: var(--snow); cursor: zoom-out;
+}
+#album #zoom[hidden] { display: none; }
+#large { max-width: calc(100vw - 32px); max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px); border: 8px solid #fff; }
+#words { font: 400 24px/1.2 "Berkshire Swash", Georgia, serif; }
+#album > button, #album nav button { min-width: 48px; min-height: 44px; padding: 4px 18px; border: 0; border-radius: 99px; background: #7d102a; }
+#album button:hover:not(:disabled) { background: var(--snow); color: #7d102a; }
+#album button:disabled { opacity: .35; cursor: default; }
+#shut { position: absolute; top: 10px; right: 16px; }
+#album nav { position: absolute; bottom: 18px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
+#album nav button { font-size: 24px; line-height: 1; }
+@media (min-width: 820px) {
+  .leaf { flex-basis: 50%; }
+  .leaf:nth-child(even) { scroll-snap-align: none; }
+  .leaf:nth-child(odd) { box-shadow: inset -22px 0 22px -18px #3b152055; }
+  .leaf:nth-child(even) { box-shadow: inset 22px 0 22px -18px #3b152055; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #card p, #things { transform: none; }
+}

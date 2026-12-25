@@ -28,7 +28,7 @@ Anna's Platypus Nest
 of Gifts
 
 [5] small green line under the title (with the little down-arrow):
-Four gifts inside
+Five gifts inside
 
 
 
@@ -82,6 +82,19 @@ Wax Room
 
 [17] blurb under the heading:
 A little squish for a softer day. Crack the wax with your hand, mouse or touch!
+
+
+[TILE 5] — the berry-red one across the bottom, opens the Christmas card
+-----------------------------------------------------------------------
+
+[21] the little "Open →" link next to the heading:
+Open
+
+[22] heading:
+Flowers for You
+
+[23] blurb under the heading:
+A Christmas card that blooms as you scroll, with our Christmas photo album inside. Merry Christmas!
 
 
 [AFTER THE GIFTS] — the little note that more might come

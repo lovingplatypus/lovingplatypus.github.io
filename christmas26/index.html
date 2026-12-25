@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flowers for you</title>
+<meta name="claude:search" content="An animated Christmas card you scroll through. Nine large, detailed 3D ASCII flowers swing in from alternating sides of the screen and open, until a ranunculus spins faster and faster, bursts into snowflakes and leaves a Merry Christmas message. Below it, a list of things made for the reader opens a Christmas photo album with turning pages. Deep night colours, then berry red and snow. Also: scroll story, digital greeting card, text-art garden.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans&family=Berkshire+Swash&family=Fleur+De+Leah&family=Courier+Prime:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header id="intro">
+  <h1>Scroll</h1>
+</header>
+
+<main id="card" aria-live="polite">
+  <h2 id="greeting"></h2>
+  <p id="to"></p>
+  <p id="note"></p>
+  <p id="from"></p>
+  <section id="things">
+    <h3>Things I made for you</h3>
+    <div>
+      <button id="again" type="button"><canvas id="bloom" width="320" height="320" aria-hidden="true"></canvas>Flowers</button>
+      <button id="openAlbum" type="button"><span class="book" aria-hidden="true"><i></i></span>Christmas photo album</button>
+      <a id="nest" href="../"><svg viewBox="0 0 68 40" fill="none" aria-hidden="true"><ellipse cx="34" cy="22" rx="20" ry="10.5" stroke="#fdf6f0" stroke-width="2"/><path d="M14 20c-4-1-8 .5-9.5 3.2-1.4 2.6.4 5 4 5.4 3.2.4 6.4-.9 7.6-3" stroke="#e0566f" stroke-width="2" stroke-linejoin="round"/><path d="M50 15c3.5-3.5 8.2-4.6 10.6-2.6 2.3 1.9 1.3 5.4-2 8" stroke="#6fbf93" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="19" r="1.8" fill="#fdf6f0"/></svg>All your gifts</a>
+    </div>
+  </section>
+</main>
+
+<dialog id="album" aria-label="Christmas photo album">
+  <ul id="leaves"></ul>
+  <button id="shut" type="button">Close</button>
+  <nav>
+    <button id="prev" type="button" aria-label="Previous page">←</button>
+    <button id="next" type="button" aria-label="Next page">→</button>
+  </nav>
+  <button id="zoom" type="button" aria-label="Close photo" hidden><img id="large" alt=""><span id="words"></span></button>
+</dialog>
+
+<div id="track" aria-hidden="true"></div>
+
+<!-- Change the words in message.js -->
+<script src="message.js"></script>
+<script src="engine.js"></script>
+<script src="flowers.js"></script>
+<script src="album.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
